@@ -1,0 +1,68 @@
+---
+import Logo from './Logo.astro';
+import { nav, cta, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo tone="light" />
+      <p>{site.tagline}.</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="site-footer__heading">Explore</h2>
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href={cta.href}>{cta.label}</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="site-footer__heading">Stay in touch</h2>
+      <p>For training enquiries, speaking invitations or questions about the books, please get in touch.</p>
+      <a href={cta.href} class="btn btn--light">{cta.label}</a>
+    </div>
+  </div>
+
+  <div class="container site-footer__base">
+    <p>© {year} {site.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--forest);
+    color: rgb(247 243 236 / 0.78);
+    padding-top: clamp(3.5rem, 7vw, 5.5rem);
+    font-size: var(--step--1);
+  }
+  .site-footer__grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1fr;
+    padding-bottom: 3rem;
+  }
+  @media (min-width: 48rem) {
+    .site-footer__grid { grid-template-columns: 1.4fr 1fr 1.2fr; gap: 3rem; }
+  }
+  .site-footer__brand p { margin-top: 1.25rem; max-width: 30ch; }
+  .site-footer__heading {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  a:not(.btn) { color: var(--cream); text-decoration: none; }
+  a:not(.btn):hover { color: var(--gold); text-decoration: underline; }
+  .site-footer__base {
+    border-top: 1px solid rgb(247 243 236 / 0.14);
+    padding-block: 1.5rem;
+  }
+  .site-footer__base p { margin: 0; font-size: 0.875rem; }
+</style>

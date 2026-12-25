@@ -1,0 +1,37 @@
+---
+// Wordmark plus a flame that doubles as a leaf: light in darkness, and growth.
+interface Props {
+  tone?: 'dark' | 'light';
+}
+const { tone = 'dark' } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${tone}`]}>
+  <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.35"></circle>
+    <path d="M24 8c5.5 7 9.5 12.2 9.5 18.2a9.5 9.5 0 0 1-19 0C14.5 20.2 18.5 15 24 8Z" fill="currentColor"></path>
+    <path d="M24 20.5c2.6 3.2 4 5.6 4 8a4 4 0 0 1-8 0c0-2.4 1.4-4.8 4-8Z" class="logo__core"></path>
+    <path d="M24 30v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+  </svg>
+  <span class="logo__text">Spirit <em>in</em> Health</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .logo--dark { color: var(--forest); }
+  .logo--light { color: var(--cream); }
+  .logo__mark { width: 2.1rem; height: 2.1rem; flex: none; }
+  .logo__core { fill: var(--gold); }
+  .logo__text em { font-style: italic; color: var(--clay); }
+  .logo--light .logo__text em { color: var(--gold); }
+</style>
