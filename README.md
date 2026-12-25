@@ -30,16 +30,3 @@ npm run build    # outputs the static site to dist/
 Anything in `[square brackets]` and anything marked "Coming soon" is waiting
 on content from the slides.
 
-## Design concepts (temporary)
-
-Three directions are built for comparison, sharing the same layout and content:
-
-| Concept            | URL                  | Feel                                               |
-|--------------------|----------------------|----------------------------------------------------|
-| A: Chapel at dusk  | `/`                  | Forest green, cream, clay; Newsreader; arch shape  |
-| B: Morning light   | `/concepts/morning/` | Slate blue, mist, bronze; Cormorant Garamond; circle |
-| C: Contemporary    | `/concepts/modern/`  | Navy, warm white, saffron; Fraunces + Inter; photo-led |
-
-Each concept is a set of tokens in `src/styles/global.css` (`[data-theme=...]`).
-Once a direction is chosen, keep its tokens as the defaults and delete the others,
-the `src/pages/concepts/` folder and the unused font imports.
