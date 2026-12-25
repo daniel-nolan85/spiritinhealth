@@ -34,4 +34,5 @@ const { tone = 'dark' } = Astro.props;
   .logo__core { fill: var(--gold); }
   .logo__text em { font-style: italic; color: var(--clay); }
   .logo--light .logo__text em { color: var(--gold); }
+  :global([data-theme='modern']) .logo--dark .logo__text em { color: #8a5410; }
 </style>

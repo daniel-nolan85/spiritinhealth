@@ -34,7 +34,7 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     background: var(--forest);
-    color: rgb(247 243 236 / 0.78);
+    color: color-mix(in srgb, var(--cream) 78%, transparent);
     padding-top: clamp(3.5rem, 7vw, 5.5rem);
     font-size: var(--step--1);
   }
@@ -61,7 +61,7 @@ const year = new Date().getFullYear();
   a:not(.btn) { color: var(--cream); text-decoration: none; }
   a:not(.btn):hover { color: var(--gold); text-decoration: underline; }
   .site-footer__base {
-    border-top: 1px solid rgb(247 243 236 / 0.14);
+    border-top: 1px solid color-mix(in srgb, var(--cream) 14%, transparent);
     padding-block: 1.5rem;
   }
   .site-footer__base p { margin: 0; font-size: 0.875rem; }

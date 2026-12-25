@@ -7,13 +7,15 @@ import { site } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  /** Design concept to preview. Leave unset for the default ("Chapel at dusk"). */
+  theme?: 'morning' | 'modern';
 }
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, theme } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

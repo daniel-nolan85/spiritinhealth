@@ -70,15 +70,15 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(247 243 236 / 0.88);
+    background: color-mix(in srgb, var(--cream) 88%, transparent);
     backdrop-filter: saturate(1.4) blur(12px);
     -webkit-backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid transparent;
     transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
   }
   .site-header.is-scrolled {
-    border-bottom-color: rgb(47 66 54 / 0.1);
-    box-shadow: 0 6px 24px -18px rgb(47 66 54 / 0.5);
+    border-bottom-color: color-mix(in srgb, var(--forest) 10%, transparent);
+    box-shadow: 0 6px 24px -18px color-mix(in srgb, var(--forest) 50%, transparent);
   }
   .site-header__inner {
     display: flex;
@@ -128,7 +128,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       gap: 0.6rem;
       min-height: 2.75rem;
       padding: 0.5rem 0.9rem;
-      border: 1.5px solid rgb(47 66 54 / 0.25);
+      border: 1.5px solid color-mix(in srgb, var(--forest) 25%, transparent);
       border-radius: 999px;
       background: transparent;
       color: var(--forest);
@@ -172,7 +172,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
     }
     .site-nav__list { flex-direction: column; gap: 0; }
-    .site-nav__list li { border-bottom: 1px solid rgb(47 66 54 / 0.1); }
+    .site-nav__list li { border-bottom: 1px solid color-mix(in srgb, var(--forest) 10%, transparent); }
     .site-nav__list a {
       padding: 1rem 0;
       font-family: var(--font-display);

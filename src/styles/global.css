@@ -1,6 +1,13 @@
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource-variable/newsreader/opsz-italic.css';
 @import '@fontsource-variable/source-sans-3';
+/* Fonts for the alternative concepts. Remove whichever aren't chosen. */
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/mulish';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/inter/opsz.css';
 
 /* ---------- Brand tokens (see docs/BRAND.md) ---------- */
 :root {
@@ -16,6 +23,7 @@
   --ink: #2b2a28;         /* body text */
   --ink-soft: #55524d;    /* secondary text */
   --white: #fffdf9;
+  --on-clay: #fffdf9;     /* text on accent buttons */
 
   /* Type */
   --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
@@ -33,9 +41,67 @@
   --max: 72rem;
   --radius: 14px;
   --radius-lg: 28px;
-  --shadow: 0 1px 2px rgb(47 66 54 / 0.06), 0 12px 32px -12px rgb(47 66 54 / 0.18);
+  --btn-radius: 999px;
+  --heading-weight: 450;
+  --arch-shape: 999px 999px var(--radius-lg) var(--radius-lg);
+  --arch-ratio: 4 / 5;
+  --shadow: 0 1px 2px color-mix(in srgb, var(--forest) 6%, transparent), 0 12px 32px -12px color-mix(in srgb, var(--forest) 18%, transparent);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* ---------- Concept B: Morning light ----------
+   Airy and hopeful: dawn sky blues, warm sand, an elegant high-contrast serif,
+   and the circle (sun, wholeness) as the signature shape. */
+[data-theme='morning'] {
+  --forest: #2e4756;
+  --sage: #5b7282;
+  --sage-soft: #dde7ec;
+  --cream: #f8f7f4;
+  --linen: #eef2f3;
+  --clay: #8a5a2e;
+  --clay-dark: #6f4823;
+  --gold: #d9b779;
+  --ink: #263238;
+  --ink-soft: #4f5d65;
+  --white: #ffffff;
+  --on-clay: #ffffff;
+  --font-display: 'Cormorant Garamond Variable', Garamond, Georgia, serif;
+  --font-body: 'Mulish Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --step-3: clamp(2.2rem, 1.8rem + 1.9vw, 3.4rem);
+  --step-4: clamp(2.8rem, 2.1rem + 3.2vw, 4.9rem);
+  --heading-weight: 500;
+  --arch-shape: 50%;
+  --arch-ratio: 1;
+}
+
+/* ---------- Concept C: Contemporary ----------
+   Confident and professional: ink navy, warm white, a saffron accent, a modern
+   soft serif with a clean sans, and photography-led layouts with crisp corners. */
+[data-theme='modern'] {
+  --forest: #1e2a3a;
+  --sage: #5a6577;
+  --sage-soft: #e9e5dd;
+  --cream: #fbfaf7;
+  --linen: #f2eee6;
+  --clay: #e2a23b;
+  --clay-dark: #cf8f27;
+  --gold: #e2a23b;
+  --ink: #1e2a3a;
+  --ink-soft: #4b5566;
+  --white: #ffffff;
+  --on-clay: #1e2a3a;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --btn-radius: 6px;
+  --heading-weight: 600;
+  --arch-shape: var(--radius-lg);
+}
+/* Saffron is too light for text on white, so links use a deeper ochre. */
+[data-theme='modern'] a:not(.btn) { color: #8a5410; }
+[data-theme='modern'] a:not(.btn):hover { color: #6e430c; }
+[data-theme='modern'] .site-footer a:not(.btn) { color: var(--cream); }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -57,7 +123,7 @@ body {
 img, svg { display: block; max-width: 100%; }
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 450;
+  font-weight: var(--heading-weight);
   line-height: 1.12;
   letter-spacing: -0.015em;
   color: var(--forest);
@@ -86,7 +152,10 @@ a:hover { color: var(--clay-dark); }
   color: var(--sage);
   margin-bottom: 1rem;
 }
-.eyebrow::before { content: ''; width: 1.75rem; height: 1px; background: var(--gold); }
+.eyebrow::before { content: ''; flex: none; width: 1.75rem; height: 1px; background: var(--gold); }
+@media (max-width: 30rem) {
+  .eyebrow { font-size: 0.8rem; letter-spacing: 0.1em; }
+}
 .lead { font-size: var(--step-1); line-height: 1.55; color: var(--ink-soft); max-width: 38ch; }
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -106,7 +175,7 @@ a:hover { color: var(--clay-dark); }
   gap: 0.5rem;
   min-height: 3rem;
   padding: 0.7rem 1.5rem;
-  border-radius: 999px;
+  border-radius: var(--btn-radius);
   border: 1.5px solid transparent;
   font: 600 var(--step--1) / 1 var(--font-body);
   letter-spacing: 0.02em;
@@ -115,8 +184,8 @@ a:hover { color: var(--clay-dark); }
   transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
 }
 .btn:hover { transform: translateY(-1px); }
-.btn--primary { background: var(--clay); color: var(--white); }
-.btn--primary:hover { background: var(--clay-dark); color: var(--white); }
+.btn--primary { background: var(--clay); color: var(--on-clay); }
+.btn--primary:hover { background: var(--clay-dark); color: var(--on-clay); }
 .btn--ghost { border-color: currentColor; color: var(--forest); }
 .btn--ghost:hover { background: var(--forest); border-color: var(--forest); color: var(--cream); }
 .btn--light { background: var(--cream); color: var(--forest); }
@@ -128,8 +197,8 @@ a:hover { color: var(--clay-dark); }
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--clay);
-  background: rgb(158 83 56 / 0.08);
-  border: 1px dashed rgb(158 83 56 / 0.4);
+  background: color-mix(in srgb, var(--clay) 8%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--clay) 40%, transparent);
   border-radius: 6px;
   padding: 0.15rem 0.5rem;
 }
@@ -137,3 +206,6 @@ a:hover { color: var(--clay-dark); }
 @media (max-width: 59.99rem) {
   body.menu-open { overflow: hidden; }
 }
+
+/* Saffron reads poorly as text on light backgrounds, so use ochre or navy there. */
+[data-theme='modern'] .placeholder-note { color: #8a5410; }

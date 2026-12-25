@@ -21,8 +21,8 @@ const { eyebrow, title, lead } = Astro.props;
   .page-intro {
     padding-block: clamp(4rem, 10vw, 8rem) clamp(3rem, 7vw, 5rem);
     background:
-      radial-gradient(60rem 30rem at 85% -10%, rgb(201 164 92 / 0.16), transparent 60%),
-      radial-gradient(40rem 24rem at 0% 110%, rgb(94 115 97 / 0.14), transparent 60%);
+      radial-gradient(60rem 30rem at 85% -10%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 60%),
+      radial-gradient(40rem 24rem at 0% 110%, color-mix(in srgb, var(--sage) 14%, transparent), transparent 60%);
   }
   h1 { max-width: 18ch; }
 </style>
