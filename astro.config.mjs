@@ -1,10 +1,9 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 
-// https://docs.astro.build/en/reference/configuration-reference/
+// BASE_PATH lets the preview run under a sub-path, e.g. /spiritinhealth on GitHub Pages.
 export default defineConfig({
-  // Set this to the real domain once one is chosen, e.g. 'https://spiritinhealth.com'
-  // site: 'https://example.com',
+  site: process.env.SITE_URL || undefined,
+  base: process.env.BASE_PATH || '/',
   integrations: [mdx()],
 });
