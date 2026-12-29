@@ -7,7 +7,7 @@
 import { url } from '../../lib/url';
 ---
 
-<section class="gate" data-gate hidden aria-labelledby="gate-title">
+<section class="gate" id="register" data-gate hidden aria-labelledby="gate-title">
   <div class="gate__card">
     <p class="eyebrow">Free to read</p>
     <h2 id="gate-title">Register to continue this unit</h2>
@@ -28,10 +28,11 @@ import { url } from '../../lib/url';
         <span>Your role <small>(optional)</small></span>
         <select name="role">
           <option value="">Choose one…</option>
+          <option>Healthcare chaplain</option>
+          <option>Spiritual care professional</option>
           <option>Nurse</option>
           <option>Healthcare assistant</option>
           <option>Doctor</option>
-          <option>Chaplain or spiritual care practitioner</option>
           <option>Allied health professional</option>
           <option>Volunteer</option>
           <option>Student</option>
@@ -76,6 +77,11 @@ import { url } from '../../lib/url';
   :global(.prose:has(.gate.is-active) .gate ~ *) { display: none !important; }
 
   .gate { position: relative; margin: 2.5rem 0 1rem; }
+  .gate.is-nudged .gate__card { animation: nudge 0.9s var(--ease); }
+  @keyframes nudge {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--clay) 55%, transparent); }
+    100% { box-shadow: 0 0 0 14px transparent; }
+  }
   .gate::before {
     content: '';
     position: absolute;

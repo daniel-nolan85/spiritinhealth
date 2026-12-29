@@ -44,30 +44,29 @@ const unitUrl = (e: typeof entry) => url(`/course/${e.id}/`);
 
   <div class="container unit-grid">
     <aside class="unit-side">
-      <nav class="toc" aria-label="In this unit">
-        <p class="toc__label">In this unit</p>
-        <ol>
-          <li><a href="#introduction">Introduction</a></li>
-          {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-        </ol>
-      </nav>
-      <nav class="toc toc--units" aria-label={`Module ${module} units`}>
-        <p class="toc__label">Module {module}</p>
-        <ol>
+      <nav class="course-nav" aria-label={`Module ${module} units`}>
+        <p class="course-nav__label">Module {module}: {mod.title}</p>
+        <ol class="course-nav__units">
           {siblings.map((s) => (
-            <li>
+            <li class:list={[{ 'is-current': s.id === entry.id }]}>
               <a href={unitUrl(s)} aria-current={s.id === entry.id ? 'page' : undefined}>
-                <span class="toc__num">{s.data.unit}</span>
+                <span class="course-nav__num">{s.data.unit}</span>
                 {s.data.title}
               </a>
+              {s.id === entry.id && (
+                <ol class="course-nav__sections" aria-label="In this unit" data-sections>
+                  <li><a href="#introduction">Introduction</a></li>
+                  {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+                </ol>
+              )}
             </li>
           ))}
         </ol>
+        <a class="course-nav__all" href={url('/course/')}>← All modules</a>
       </nav>
     </aside>
 
-    <article class="prose">
-      <h2 id="introduction" class="visually-hidden">Introduction</h2>
+    <article class="prose" id="introduction">
       {intro.map((p) => <p class="unit-intro">{p}</p>)}
       <div class="objectives">
         <p class="objectives__label">By the end of this unit you will be able to</p>
@@ -108,6 +107,42 @@ const unitUrl = (e: typeof entry) => url(`/course/${e.id}/`);
   </section>
 </BaseLayout>
 
+<script>
+  // Section links: lock the ones behind an active registration form, send clicks on
+  // them to the form, and highlight the section currently being read.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-sections] a')];
+  const gate = document.querySelector<HTMLElement>('[data-gate]');
+  const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  links.forEach((a, i) => {
+    const t = targets[i];
+    if (gate && t && gate.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      a.classList.add('is-locked');
+      a.title = 'Register to unlock';
+    }
+    a.addEventListener('click', (e) => {
+      const active = document.querySelector<HTMLElement>('.gate.is-active');
+      if (!active || !a.classList.contains('is-locked')) return;
+      e.preventDefault();
+      active.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      active.classList.remove('is-nudged');
+      void active.offsetWidth;
+      active.classList.add('is-nudged');
+      active.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+    });
+  });
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue;
+        const i = targets.indexOf(en.target as HTMLElement);
+        links.forEach((l, j) => l.classList.toggle('is-current', j === i));
+      }
+    },
+    { rootMargin: '-20% 0px -70% 0px' },
+  );
+  targets.forEach((t) => t && io.observe(t));
+</script>
+
 <style>
   .unit-hero {
     padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem);
@@ -127,17 +162,33 @@ const unitUrl = (e: typeof entry) => url(`/course/${e.id}/`);
     .unit-side { position: sticky; top: 6.5rem; align-self: start; max-height: calc(100vh - 8rem); overflow-y: auto; }
   }
   @media (max-width: 61.99rem) {
-    .toc:not(.toc--units) { display: none; }
+    .course-nav__sections { display: none; }
     .unit-side { order: 2; }
   }
-  .toc + .toc { margin-top: 2rem; }
-  .toc__label { margin-bottom: 0.75rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); }
-  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid color-mix(in srgb, var(--forest) 14%, transparent); }
-  .toc a { display: block; padding: 0.35rem 0 0.35rem 1rem; font-size: 0.92rem; line-height: 1.4; color: var(--ink-soft); text-decoration: none; }
-  .toc a:hover { color: var(--clay); }
-  .toc a[aria-current='page'] { color: var(--forest); font-weight: 600; box-shadow: inset 2px 0 0 var(--clay); }
-  .toc--units a { display: flex; gap: 0.6rem; }
-  .toc__num { flex: none; font-variant-numeric: tabular-nums; color: var(--gold); font-weight: 600; }
+  .course-nav__label { margin-bottom: 0.75rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); }
+  .course-nav ol { list-style: none; margin: 0; padding: 0; }
+  .course-nav__units { border-left: 1px solid color-mix(in srgb, var(--forest) 14%, transparent); }
+  .course-nav a { display: block; padding: 0.35rem 0 0.35rem 1rem; font-size: 0.92rem; line-height: 1.4; color: var(--ink-soft); text-decoration: none; }
+  .course-nav a:hover { color: var(--clay); }
+  .course-nav__units > li > a { display: flex; gap: 0.6rem; }
+  .course-nav__units > li > a[aria-current='page'] { color: var(--forest); font-weight: 600; box-shadow: inset 2px 0 0 var(--clay); }
+  .course-nav__num { flex: none; font-variant-numeric: tabular-nums; color: var(--gold); font-weight: 600; }
+  .course-nav__sections { margin: 0.15rem 0 0.6rem 1.6rem !important; }
+  .course-nav__sections a { padding-block: 0.25rem; font-size: 0.86rem; }
+  .course-nav__sections a.is-current { color: var(--clay); }
+  /* Sections behind the registration form get a lock while it's showing. */
+  :global(body:has(.gate.is-active)) .course-nav__sections a.is-locked { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; opacity: 0.6; }
+  :global(body:has(.gate.is-active)) .course-nav__sections a.is-locked::after {
+    content: '';
+    display: inline-block;
+    width: 0.7em;
+    height: 0.8em;
+    flex: none;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M3 7V5a4 4 0 0 1 8 0v2h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Zm2 0h4V5a2 2 0 0 0-4 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M3 7V5a4 4 0 0 1 8 0v2h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Zm2 0h4V5a2 2 0 0 0-4 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .course-nav__all { margin-top: 1.25rem; padding-left: 0 !important; font-size: 0.85rem !important; font-weight: 600; color: var(--clay) !important; }
 
   .unit-intro:first-of-type { font-size: var(--step-1); line-height: 1.6; color: var(--forest); }
   .objectives {
