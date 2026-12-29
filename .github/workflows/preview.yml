@@ -29,7 +29,9 @@ jobs:
           BASE_PATH: /spiritinhealth
           SITE_URL: https://daniel-nolan85.github.io
           PUBLIC_NOINDEX: '1'
-      - run: printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+      - name: Block search engines
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
