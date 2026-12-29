@@ -1,19 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import { Image } from 'astro:assets';
 import { url } from '../lib/url';
+import portrait from '../assets/steve-nolan.jpg';
 ---
 
 <BaseLayout title="About" description="About Revd Dr Steve Nolan, hospice chaplain, editor and teacher of spiritual care.">
   <PageIntro
     eyebrow="About"
     title="Revd Dr Steve Nolan"
-    lead="Hospice chaplain, editor of books on chaplaincy, and teacher of spiritual care."
+    lead="Hospice chaplain, editor of books on chaplaincy, and supervisor of spiritual care professionals."
   />
 
   <section class="section">
     <div class="container about-grid">
-      <div class="portrait"><span class="placeholder-note">Portrait photo</span></div>
+      <div class="portrait"><Image src={portrait} alt="Revd Dr Steve Nolan" width={560} /></div>
       <div class="about-copy">
         <p class="lead">
           [Steve’s biography in his own words: his path into chaplaincy, his years of hospice work,
@@ -22,7 +24,7 @@ import { url } from '../lib/url';
         <p>
           Steve has co-edited, with George Fitchett, several collections of chaplains’ case studies,
           including <em>Spiritual Care in Practice</em> (2015) and <em>Case Studies in Spiritual
-          Care</em> (2018). He wrote and presents the free course
+          Care</em> (2018). He wrote and presents the free course{" "}
           <em>Spiritual Care in Health Care Contexts</em>.
         </p>
         <p>[Qualifications, memberships and anything else Steve would like to include.]</p>
@@ -38,7 +40,9 @@ import { url } from '../lib/url';
 <style>
   .about-grid { display: grid; gap: 3rem; align-items: start; }
   @media (min-width: 52rem) { .about-grid { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; } }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
   .portrait {
+    overflow: hidden;
     display: grid;
     place-items: center;
     width: min(78%, 22rem);

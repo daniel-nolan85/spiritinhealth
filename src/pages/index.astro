@@ -4,19 +4,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 import { url } from '../lib/url';
 import practiceCover from '../assets/books/spiritual-care-in-practice-cover.jpg';
+import portrait from '../assets/steve-nolan.jpg';
 
 // Anything in [brackets] is a placeholder waiting on content from Steve.
 const pathways = [
   {
     title: 'Free online course',
-    body: 'Six short units on spiritual care for nurses, healthcare assistants and anyone working in health and social care.',
+    body: 'Six short units on the foundations of spiritual care, to refresh your own practice or share with your team.',
     href: '/course/',
     link: 'Start the course',
     icon: 'leaf',
   },
   {
+    title: 'Reflections',
+    body: 'Notes on practice, theory and professional development, each beginning with a question from practice.',
+    href: '/reflections/',
+    link: 'Read the notebook',
+    icon: 'pen',
+  },
+  {
     title: 'Supervision',
-    body: 'Reflective supervision for chaplains, nurses and healthcare staff who want to deepen their practice of spiritual care.',
+    body: 'Reflective supervision for healthcare chaplains and spiritual care professionals who want to deepen their practice.',
     href: '/supervision/',
     link: 'About supervision',
     icon: 'circle',
@@ -36,12 +44,12 @@ const pathways = [
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow">Spiritual care · Supervision · Writing</p>
-        <h1>Companioning people through life’s <em>most sacred</em> moments</h1>
+        <p class="eyebrow">For spiritual care professionals</p>
+        <h1>A place to think about <em>spiritual care</em></h1>
         <p class="lead">{site.description}</p>
         <div class="hero__actions">
           <a href={url('/course/')} class="btn btn--primary">Start the free course</a>
-          <a href={url('/supervision/')} class="btn btn--ghost">Supervision</a>
+          <a href={url('/reflections/')} class="btn btn--ghost">Read the notebook</a>
         </div>
       </div>
 
@@ -86,6 +94,9 @@ const pathways = [
               {p.icon === 'book' && (
                 <svg viewBox="0 0 40 40"><path d="M20 11c-4-3-9-3.5-14-2.5v21c5-1 10-.5 14 2.5 4-3 9-3.5 14-2.5v-21c-5-1-10-.5-14 2.5Z" /><path d="M20 11v21" /></svg>
               )}
+              {p.icon === 'pen' && (
+                <svg viewBox="0 0 40 40"><path d="M10 8h16a4 4 0 0 1 4 4v20H14a4 4 0 0 1-4-4Z" /><path d="M15 15h10M15 21h10M15 27h6" /></svg>
+              )}
               {p.icon === 'leaf' && (
                 <svg viewBox="0 0 40 40"><path d="M9 31C9 17 18 9 32 8c0 14-8 23-22 23Z" /><path d="M9 31 24 16" /></svg>
               )}
@@ -104,19 +115,19 @@ const pathways = [
     <div class="container about__grid">
       <div class="about__portrait">
         <div class="arch arch--photo">
-          <span class="placeholder-note">Portrait photo</span>
+          <Image src={portrait} alt="Revd Dr Steve Nolan" width={560} class="arch__img" />
         </div>
       </div>
       <div class="about__copy">
         <p class="eyebrow">About</p>
         <h2>Meet {site.author}</h2>
         <p class="lead">
-          Steve is a hospice chaplain who has spent his career helping patients, families and
-          staff find meaning, comfort and connection at the end of life.
+          Spiritual care happens in encounters between people. Steve is a hospice chaplain who
+          has spent his career in those encounters, and in thinking about what they ask of us.
         </p>
         <p>
           He has co-edited books of chaplaincy case studies with George Fitchett, and now shares
-          what he has learned through a free online course, writing and supervision.
+          what he has learned through free training, reflective writing and supervision.
           [A sentence or two more in Steve’s own words.]
         </p>
         <a href={url('/about/')} class="btn btn--ghost">Read more about Steve</a>
@@ -161,7 +172,7 @@ const pathways = [
   <section class="section closing">
     <div class="container closing__inner">
       <h2>Begin with the free course</h2>
-      <p class="lead">Six short units, written and presented by Steve, that demystify spiritual care for everyone who works in healthcare.</p>
+      <p class="lead">Six short units, written and presented by Steve, on the foundations of spiritual care in healthcare.</p>
       <a href={url('/course/')} class="btn btn--primary">Start Unit 1</a>
     </div>
   </section>
@@ -251,7 +262,7 @@ const pathways = [
   .pathways__grid {
     display: grid;
     gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     list-style: none;
     margin: 0;
     padding: 0;
@@ -293,7 +304,9 @@ const pathways = [
     .about__grid { grid-template-columns: 0.8fr 1.2fr; }
   }
   .about__portrait { width: min(78%, 22rem); margin-inline: auto; }
+  .arch__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
   .arch--photo {
+    overflow: hidden;
     display: grid;
     place-items: center;
     background:

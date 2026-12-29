@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { url } from '../../lib/url';
+
+const notes = (await getCollection('reflections')).sort((a, b) => b.data.number - a.data.number);
+const pad = (n: number) => String(n).padStart(2, '0');
+const questions = [
+  'How do we know when we have understood someone?',
+  'What happens when a person’s experience resists explanation?',
+  'Can we offer care without seeking to resolve uncertainty?',
+  'What do we bring of ourselves into an encounter?',
+];
+---
+
+<BaseLayout title="Reflections" description="Notes for Reflection on the practice, theory and professional development of spiritual care, by Revd Dr Steve Nolan.">
+  <PageIntro
+    eyebrow="Reflections"
+    title="The notebook"
+    lead="Understanding develops through experience, reflection and writing. These notes explore questions that arise in the practice of spiritual care, through encounters, ideas and an invitation to reflect."
+  />
+
+  <section class="section">
+    <div class="container notes">
+      <ul class="notes__list" role="list">
+        {notes.map((n) => (
+          <li>
+            <a class="note-card" href={url(`/reflections/${n.id}/`)}>
+              <span class="note-card__num">Note {pad(n.data.number)}</span>
+              <span class="note-card__cat">{n.data.category}</span>
+              <h2>{n.data.title}</h2>
+              <p class="note-card__q">{n.data.question}</p>
+              <p>{n.data.summary}</p>
+              {n.data.example && <span class="placeholder-note">Example layout</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <aside class="coming">
+        <h2>Questions for future notes</h2>
+        <ul role="list">{questions.map((q) => <li>{q}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notes { display: grid; gap: 3rem; align-items: start; }
+  @media (min-width: 56rem) { .notes { grid-template-columns: 1.6fr 1fr; gap: 4rem; } }
+  .notes__list { display: grid; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .note-card {
+    position: relative;
+    display: block;
+    padding: 2rem 2rem 2rem 2.5rem;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid color-mix(in srgb, var(--forest) 8%, transparent);
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+  /* A margin rule, like a notebook page. */
+  .note-card::before {
+    content: '';
+    position: absolute;
+    inset: 1.5rem auto 1.5rem 1.25rem;
+    width: 1px;
+    background: color-mix(in srgb, var(--clay) 45%, transparent);
+  }
+  .note-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.35); }
+  .note-card__num { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--clay); }
+  .note-card__cat { float: right; font-size: 0.8rem; color: var(--sage); }
+  .note-card h2 { margin: 0.4rem 0 0.5rem; color: var(--forest); }
+  .note-card__q { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); color: var(--forest); }
+  .coming { padding: 1.75rem; border-radius: var(--radius-lg); background: var(--sage-soft); }
+  .coming h2 { font-size: var(--step-1); margin-bottom: 1rem; }
+  .coming ul { display: grid; gap: 0.85rem; list-style: none; margin: 0; padding: 0; }
+  .coming li { font-family: var(--font-display); font-style: italic; color: var(--forest); padding-left: 1rem; border-left: 2px solid var(--gold); }
+</style>

@@ -1,7 +1,7 @@
 export const course = {
   title: 'Spiritual Care in Health Care Contexts',
   summary:
-    'A free, self-paced course that demystifies spiritual care for nurses, healthcare assistants and anyone who works in health and social care.',
+    'A free, self-paced course in the foundations of spiritual care. Use it to refresh your own practice, or share it with the healthcare teams you support.',
   modules: [
     {
       number: 1,

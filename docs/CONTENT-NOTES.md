@@ -17,10 +17,16 @@ The course text comes from your slides and keeps your wording. This list covers 
 
 ## Things we need from you
 1. **Permissions.** For each video and image, please confirm it can be used on a public website: people filmed, colleagues quoted (for example Simon Harrison and Kay de Vries) and book covers.
-2. **Videos.** Final video files, or a decision on Vimeo or YouTube hosting. Every video currently shows a "Video coming soon" placeholder.
-3. **About.** A short biography in your own words, and a portrait photo.
+2. **Videos.** All 19 clips from your slides are now on the site, compressed for the web. Tell us if any should be removed.
+3. **About.** A short biography in your own words, with qualifications. (Portrait received, thank you, and now on the site.)
 4. **Supervision.** Formats, prices, length of sessions, and whether you work online, in person or both.
 5. **Books.** Which books to list and where people should buy them.
 6. **Contact.** The email address to show, and a privacy contact.
 
 Anything in [square brackets] on the site is a placeholder.
+
+## Changes after your Copilot conversation
+- The site is now written for **healthcare chaplains and spiritual care professionals**. The course is presented as foundations they can use themselves or share with their teams.
+- The homepage leads with your guiding statement: "A place to think about spiritual care".
+- There's a new **Reflections** section ("the notebook"). Each Note for Reflection starts with a question from practice, then works through an encounter, an idea and questions for reflection. Note 01 is only an example layout for you to write. To add a note, send your text and we'll put it up.
+- Registration is still in place before the main course content, as you asked originally. Tell us if you'd rather the course be fully open.
