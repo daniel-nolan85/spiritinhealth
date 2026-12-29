@@ -1,0 +1,139 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { course } from '../../data/course';
+import { url } from '../../lib/url';
+
+const units = (await getCollection('units')).sort(
+  (a, b) => a.data.module - b.data.module || a.data.unit - b.data.unit,
+);
+const totalVideos = units.reduce((n, u) => n + u.data.videos, 0);
+const first = units[0];
+---
+
+<BaseLayout title="Free course" description={course.summary}>
+  <section class="course-hero">
+    <div class="container course-hero__grid">
+      <div>
+        <p class="eyebrow">Free online course</p>
+        <h1>{course.title}</h1>
+        <p class="lead">{course.summary}</p>
+        <div class="course-hero__actions">
+          <a href={url(`/course/${first.id}/`)} class="btn btn--primary">Start Unit 1</a>
+          <a href="#modules" class="btn btn--ghost">See all units</a>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Modules</dt><dd>{course.modules.length}</dd></div>
+        <div><dt>Units</dt><dd>{units.length}</dd></div>
+        <div><dt>Short videos</dt><dd>{totalVideos}</dd></div>
+        <div><dt>Cost</dt><dd>Free</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section about-course">
+    <div class="container about-course__grid">
+      <div>
+        <h2>Spiritual care is not as mysterious as it seems</h2>
+        <p>
+          Many healthcare staff are unsure what spiritual care is or how to offer it. This course
+          sets out to demystify it. It shows that spiritual care is part of everyone’s experience,
+          whether they are religious or not, and that at its most basic it means treating people
+          with kindness, dignity and compassion.
+        </p>
+        <p>
+          Each unit combines short readings, video, reflection and a quick quiz. Work through them
+          in order or dip into the topics most relevant to you.
+        </p>
+      </div>
+      <ul class="who" role="list">
+        <li><strong>Who it’s for</strong> Nurses, healthcare assistants, doctors, allied health professionals, volunteers and students.</li>
+        <li><strong>How it works</strong> Self-paced and online. Register once with your name and email to unlock every unit.</li>
+        <li><strong>Written by</strong> Revd Dr Steve Nolan, hospice chaplain and editor of books on chaplaincy and spiritual care.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section modules" id="modules">
+    <div class="container">
+      {
+        course.modules.map((m) => (
+          <div class="module">
+            <div class="module__head">
+              <p class="eyebrow">Module {m.number}</p>
+              <h2>{m.title}</h2>
+              <p>{m.description}</p>
+            </div>
+            <ol class="module__units" role="list">
+              {units
+                .filter((u) => u.data.module === m.number)
+                .map((u) => (
+                  <li>
+                    <a href={url(`/course/${u.id}/`)} class="unit-card">
+                      <span class="unit-card__num">Unit {u.data.unit}</span>
+                      <span class="unit-card__title">{u.data.title}</span>
+                      <span class="unit-card__summary">{u.data.summary}</span>
+                      <span class="unit-card__meta">
+                        {u.data.videos > 0 && `${u.data.videos} ${u.data.videos === 1 ? 'video' : 'videos'} · `}Quiz
+                        <span aria-hidden="true"> →</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+            </ol>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .course-hero {
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+    background:
+      radial-gradient(55rem 32rem at 90% 0%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 60%),
+      radial-gradient(40rem 26rem at -10% 100%, color-mix(in srgb, var(--sage) 16%, transparent), transparent 60%);
+  }
+  .course-hero__grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 56rem) { .course-hero__grid { grid-template-columns: 1.4fr 1fr; } }
+  .course-hero h1 { max-width: 16ch; }
+  .course-hero .lead { margin-bottom: 2rem; max-width: 44ch; }
+  .course-hero__actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; background: color-mix(in srgb, var(--forest) 12%, transparent); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+  .facts div { padding: 1.5rem; background: var(--white); }
+  .facts dt { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); }
+  .facts dd { margin: 0.25rem 0 0; font-family: var(--font-display); font-size: var(--step-3); line-height: 1; color: var(--forest); }
+
+  .about-course { background: var(--white); }
+  .about-course__grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .about-course__grid { grid-template-columns: 1.3fr 1fr; gap: 5rem; } }
+  .about-course p { color: var(--ink-soft); max-width: 56ch; }
+  .who { display: grid; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .who li { padding-left: 1.25rem; border-left: 2px solid var(--gold); color: var(--ink-soft); }
+  .who strong { display: block; color: var(--forest); }
+
+  .module + .module { margin-top: clamp(3.5rem, 7vw, 5rem); }
+  .module__head { max-width: 44rem; margin-bottom: 2rem; }
+  .module__head p:not(.eyebrow) { color: var(--ink-soft); }
+  .module__units { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .unit-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 1.75rem;
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--forest) 8%, transparent);
+    border-radius: var(--radius-lg);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .unit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); color: var(--ink); }
+  .unit-card__num { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--clay); }
+  .unit-card__title { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.25; color: var(--forest); }
+  .unit-card__summary { font-size: 0.95rem; color: var(--ink-soft); }
+  .unit-card__meta { margin-top: auto; padding-top: 0.5rem; font-size: 0.85rem; font-weight: 600; color: var(--sage); }
+</style>

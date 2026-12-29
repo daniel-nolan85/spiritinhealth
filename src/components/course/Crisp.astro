@@ -1,0 +1,44 @@
+---
+// Simon Harrison's C.R.I.S.P. model of chaplaincy care, as five lettered tiles.
+const parts = [
+  ['C', 'Cultural', 'Helping a person feel ‘at home’'],
+  ['R', 'Religious', 'Supporting faith and belief'],
+  ['I', 'Individual', 'Existential questions'],
+  ['S', 'Spiritual', 'Feeling ‘more than’ an illness'],
+  ['P', 'Pastoral', 'Care around life events'],
+];
+---
+
+<ol class="crisp" role="list" aria-label="The C.R.I.S.P. model">
+  {
+    parts.map(([letter, name, gist]) => (
+      <li>
+        <span class="crisp__letter" aria-hidden="true">{letter}</span>
+        <span class="crisp__name">{name}</span>
+        <span class="crisp__gist">{gist}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .crisp {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr));
+    gap: 0.6rem;
+    list-style: none;
+    margin: 1.75rem 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem;
+    background: var(--forest);
+    border-radius: var(--radius);
+    color: color-mix(in srgb, var(--cream) 80%, transparent);
+  }
+  .crisp__letter { font-family: var(--font-display); font-size: 2.25rem; line-height: 1; color: var(--gold); }
+  .crisp__name { font-weight: 600; color: var(--cream); }
+  .crisp__gist { font-size: 0.85rem; line-height: 1.35; }
+</style>

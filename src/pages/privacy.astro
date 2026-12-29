@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="Privacy notice">
+  <PageIntro eyebrow="Privacy" title="Privacy notice" lead="How your details are used when you register for the course or get in touch.">
+    <p class="placeholder-note">Draft: to be checked before launch</p>
+  </PageIntro>
+
+  <section class="section">
+    <div class="container privacy">
+      <h2>What we collect</h2>
+      <p>When you register for the course, we collect your first name, email address and, if you choose to give it, your role.</p>
+      <h2>Why we collect it</h2>
+      <p>To give you access to the course, to tell you when new units are added, and, if you agree, to send occasional emails about related services such as supervision.</p>
+      <h2>Who we share it with</h2>
+      <p>Your details are stored by [mailing service], which sends our emails. We never sell your details.</p>
+      <h2>Your choices</h2>
+      <p>You can unsubscribe at any time using the link in any email, or ask us to see, correct or delete your details by writing to {site.email}.</p>
+      <h2>Who we are</h2>
+      <p>[Name and contact address of the data controller.]</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy { max-width: 46rem; }
+  .privacy h2 { font-size: var(--step-1); font-weight: 550; margin-top: 2rem; }
+  .privacy p { color: var(--ink-soft); }
+</style>

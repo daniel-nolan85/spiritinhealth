@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { url } from '../lib/url';
+
+// Draft. Formats, prices and booking details are placeholders until Steve confirms them.
+const audiences = [
+  ['Chaplains and spiritual care practitioners', 'Space to reflect on the demands of the work, including complex cases, ethical questions and your own wellbeing.'],
+  ['Nurses and healthcare staff', 'Support to bring spiritual care into everyday practice with confidence, and to process the experiences that stay with you.'],
+  ['Teams and organisations', 'Group supervision and reflective practice for hospice, hospital and care-home teams.'],
+];
+const options = [
+  { name: 'Introductory conversation', price: 'Free', detail: '[20–30 minutes] online, to talk about what you’re looking for and whether we’re a good fit.' },
+  { name: 'One-to-one supervision', price: '[£00]', detail: '[60-minute] sessions, online or in person, [monthly or as agreed].' },
+  { name: 'Group supervision', price: '[£00]', detail: '[90-minute] sessions for small groups or teams. Get in touch to discuss.' },
+];
+---
+
+<BaseLayout title="Supervision" description="Reflective supervision in spiritual care for chaplains, nurses and healthcare staff, with Revd Dr Steve Nolan.">
+  <PageIntro
+    eyebrow="Supervision"
+    title="Reflective supervision in spiritual care"
+    lead="A confidential space to reflect on your work at the bedside, with someone who has spent many years doing it."
+  >
+    <div class="intro-actions">
+      <a href={url('/contact/')} class="btn btn--primary">Book an introductory conversation</a>
+      <p class="placeholder-note">Draft: formats and prices to be confirmed</p>
+    </div>
+  </PageIntro>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>Why supervision?</h2>
+        <p>
+          Caring for people at the end of life is meaningful work, and it can be heavy. Supervision
+          offers regular, protected time to step back, think about what is happening in your
+          encounters with patients, families and colleagues, and grow in your practice.
+        </p>
+        <p>
+          [A paragraph from Steve about his approach to supervision, his training and what people
+          can expect from working with him.]
+        </p>
+      </div>
+      <ul class="audiences" role="list">
+        {audiences.map(([title, body]) => (
+          <li><h3>{title}</h3><p>{body}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section options">
+    <div class="container">
+      <h2>Ways to work together</h2>
+      <ul class="options__grid" role="list">
+        {options.map((o) => (
+          <li>
+            <h3>{o.name}</h3>
+            <p class="options__price">{o.price}</p>
+            <p>{o.detail}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="options__note">
+        Sessions will be booked and paid for online. <span class="placeholder-note">Booking and payment to be connected</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section steps">
+    <div class="container">
+      <h2>How it works</h2>
+      <ol class="steps__list">
+        <li><h3>Get in touch</h3><p>Book a free introductory conversation, or send a message about what you’re looking for.</p></li>
+        <li><h3>Agree an arrangement</h3><p>Together we agree how often to meet, whether online or in person, and what you hope to gain.</p></li>
+        <li><h3>Meet and reflect</h3><p>Regular sessions give you space to bring whatever is on your mind from your work.</p></li>
+      </ol>
+      <a href={url('/contact/')} class="btn btn--primary">Get in touch</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
+  .split { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .split { grid-template-columns: 1.2fr 1fr; gap: 5rem; } }
+  .split p { color: var(--ink-soft); max-width: 58ch; }
+  .audiences { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .audiences li { padding: 1.25rem 1.5rem; background: var(--white); border-radius: var(--radius); border-left: 3px solid var(--gold); }
+  .audiences h3 { margin-bottom: 0.35rem; }
+  .audiences p { margin: 0; font-size: 0.95rem; }
+
+  .options { background: var(--white); }
+  .options__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem; list-style: none; margin: 2rem 0 1.5rem; padding: 0; }
+  .options__grid li { padding: 1.75rem; background: var(--cream); border-radius: var(--radius-lg); border: 1px solid color-mix(in srgb, var(--forest) 8%, transparent); }
+  .options__price { margin: 0 0 0.75rem; font-family: var(--font-display); font-size: var(--step-2); color: var(--clay); }
+  .options__grid p:last-child { margin: 0; color: var(--ink-soft); }
+  .options__note { color: var(--ink-soft); }
+
+  .steps__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem; margin: 2rem 0 2.5rem; padding: 0; list-style: none; counter-reset: step; }
+  .steps__list li { counter-increment: step; }
+  .steps__list li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--cream);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+  .steps__list p { color: var(--ink-soft); }
+</style>

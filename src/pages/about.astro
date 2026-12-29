@@ -1,10 +1,54 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import { url } from '../lib/url';
 ---
 
-<BaseLayout title="About">
-  <PageIntro eyebrow="About" title="About the chaplain" lead="[A short biography and the story behind Spirit in Health will go here once the content arrives from the slides.]">
-    <p class="placeholder-note">Coming soon: content from the slides</p>
-  </PageIntro>
+<BaseLayout title="About" description="About Revd Dr Steve Nolan, hospice chaplain, editor and teacher of spiritual care.">
+  <PageIntro
+    eyebrow="About"
+    title="Revd Dr Steve Nolan"
+    lead="Hospice chaplain, editor of books on chaplaincy, and teacher of spiritual care."
+  />
+
+  <section class="section">
+    <div class="container about-grid">
+      <div class="portrait"><span class="placeholder-note">Portrait photo</span></div>
+      <div class="about-copy">
+        <p class="lead">
+          [Steve’s biography in his own words: his path into chaplaincy, his years of hospice work,
+          his doctorate and research, and what he has learned at the bedside.]
+        </p>
+        <p>
+          Steve has co-edited, with George Fitchett, several collections of chaplains’ case studies,
+          including <em>Spiritual Care in Practice</em> (2015) and <em>Case Studies in Spiritual
+          Care</em> (2018). He wrote and presents the free course
+          <em>Spiritual Care in Health Care Contexts</em>.
+        </p>
+        <p>[Qualifications, memberships and anything else Steve would like to include.]</p>
+        <div class="about-actions">
+          <a href={url('/course/')} class="btn btn--primary">Start the free course</a>
+          <a href={url('/supervision/')} class="btn btn--ghost">About supervision</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .about-grid { display: grid; gap: 3rem; align-items: start; }
+  @media (min-width: 52rem) { .about-grid { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; } }
+  .portrait {
+    display: grid;
+    place-items: center;
+    width: min(78%, 22rem);
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--white) 60%, transparent), transparent), var(--sage-soft);
+    outline: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+    outline-offset: 10px;
+  }
+  .about-copy p:not(.lead) { color: var(--ink-soft); max-width: 58ch; }
+  .about-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
+</style>

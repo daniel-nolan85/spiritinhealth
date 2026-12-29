@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { nav, cta, site } from '../data/site';
+import { url } from '../lib/url';
 const year = new Date().getFullYear();
 ---
 
@@ -14,15 +15,16 @@ const year = new Date().getFullYear();
     <nav aria-label="Footer">
       <h2 class="site-footer__heading">Explore</h2>
       <ul>
-        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li><a href={cta.href}>{cta.label}</a></li>
+        {nav.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
+        <li><a href={url(cta.href)}>{cta.label}</a></li>
+        <li><a href={url('/privacy/')}>Privacy</a></li>
       </ul>
     </nav>
 
     <div>
       <h2 class="site-footer__heading">Stay in touch</h2>
-      <p>For training enquiries, speaking invitations or questions about the books, please get in touch.</p>
-      <a href={cta.href} class="btn btn--light">{cta.label}</a>
+      <p>For supervision, training enquiries, speaking invitations or questions about the course, please get in touch.</p>
+      <a href={url(cta.href)} class="btn btn--light">{cta.label}</a>
     </div>
   </div>
 

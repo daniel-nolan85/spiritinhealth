@@ -1,0 +1,65 @@
+---
+// "Things patients say": each quote reveals the kind of spiritual distress it may point to.
+interface Props {
+  items: { says: string; type: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="voices" role="list">
+  {
+    items.map((item) => (
+      <li>
+        <details>
+          <summary>
+            <span class="voices__quote">“{item.says}”</span>
+            <span class="voices__hint">Reveal</span>
+          </summary>
+          <p class="voices__type">{item.type}</p>
+        </details>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .voices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.85rem;
+    list-style: none;
+    margin: 1.5rem 0 2rem;
+    padding: 0;
+  }
+  details {
+    height: 100%;
+    padding: 1.1rem 1.25rem;
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--forest) 12%, transparent);
+    border-radius: var(--radius) var(--radius) var(--radius) 4px;
+  }
+  summary { display: grid; gap: 0.6rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .voices__quote {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--forest);
+  }
+  .voices__hint {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+  details[open] .voices__hint { display: none; }
+  .voices__type {
+    margin: 0.75rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+</style>

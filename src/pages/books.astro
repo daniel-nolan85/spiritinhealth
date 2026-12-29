@@ -1,10 +1,70 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import practice from '../assets/books/spiritual-care-in-practice-cover.jpg';
+import special from '../assets/books/health-social-care-chaplaincy-cover.jpg';
+import cases from '../assets/books/case-studies-spiritual-care-cover.jpg';
+
+// Descriptions are taken from the course. Buying links are placeholders.
+const books = [
+  {
+    title: 'Spiritual Care in Practice: Case Studies in Healthcare Chaplaincy',
+    meta: 'Edited by George Fitchett and Steve Nolan · 2015',
+    cover: practice,
+    body: 'Nine case studies (three paediatric, three psychiatric and three palliative) that provide unprecedented insight into the essential role of the chaplain within the healthcare team. Each case includes insight into patients’ needs and chaplains’ perspectives, with discussion of spiritual assessments and interventions, and accounts of significant encounters and dialogues.',
+  },
+  {
+    title: 'Case Studies in Spiritual Care: Healthcare Chaplaincy Assessments, Interventions and Outcomes',
+    meta: 'Edited by George Fitchett and Steve Nolan · 2018',
+    cover: cases,
+    body: 'Nine further cases showing the breadth and complexity of the work chaplains undertake daily, across paediatrics, work with military veterans and ritual. Each section includes critical responses to the cases from a chaplain and a related healthcare professional.',
+  },
+  {
+    title: 'Chaplains’ Case Studies: Special Issue of Health and Social Care Chaplaincy',
+    meta: 'Edited by George Fitchett and Steve Nolan · 2017',
+    cover: special,
+    body: 'Six cases from chaplains in Australia, Germany, the Netherlands, the UK and the USA, including hospice and palliative care, medical rehabilitation, and a chaplain’s work with a veteran living with moral injury.',
+  },
+];
 ---
 
-<BaseLayout title="Books">
-  <PageIntro eyebrow="Books" title="Books and writing" lead="[Books, with descriptions and a way to buy them, will be listed here.]">
-    <p class="placeholder-note">Coming soon: content from the slides</p>
+<BaseLayout title="Books" description="Books on healthcare chaplaincy and spiritual care edited by Revd Dr Steve Nolan.">
+  <PageIntro
+    eyebrow="Books"
+    title="Books and writing"
+    lead="Case studies that take readers to the bedside and show how chaplains’ work is built on relationship."
+  >
+    <p class="placeholder-note">Draft: Steve to confirm which books to include and where to buy them</p>
   </PageIntro>
+
+  <section class="section">
+    <div class="container">
+      <ul class="books" role="list">
+        {books.map((b) => (
+          <li class="book-item">
+            <Image src={b.cover} alt={`Cover of ${b.title}`} width={240} class="book-item__cover" />
+            <div>
+              <h2>{b.title}</h2>
+              <p class="book-item__meta">{b.meta}</p>
+              <p>{b.body}</p>
+              <span class="btn btn--ghost is-disabled" aria-disabled="true">Buying link coming soon</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .books { display: grid; gap: clamp(3rem, 6vw, 4.5rem); list-style: none; margin: 0; padding: 0; }
+  .book-item { display: grid; gap: 2rem; align-items: start; }
+  @media (min-width: 44rem) { .book-item { grid-template-columns: 12rem 1fr; gap: 3rem; } }
+  .book-item__cover { width: 100%; max-width: 12rem; height: auto; border-radius: 3px 8px 8px 3px; box-shadow: 18px 22px 40px -18px rgb(0 0 0 / 0.5); }
+  .book-item h2 { font-size: var(--step-2); }
+  .book-item__meta { font-weight: 600; color: var(--sage); }
+  .book-item p:not(.book-item__meta) { color: var(--ink-soft); max-width: 60ch; }
+  .is-disabled { opacity: 0.6; cursor: default; }
+  .is-disabled:hover { transform: none; background: transparent; color: var(--forest); border-color: currentColor; }
+</style>

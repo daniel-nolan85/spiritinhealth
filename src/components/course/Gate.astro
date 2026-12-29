@@ -1,0 +1,119 @@
+---
+// Registration gate. Everything in the unit after this component is hidden until the
+// reader registers. Registration is remembered on their device.
+//
+// PREVIEW ONLY: details are not sent anywhere yet. Connect the form to a mailing
+// service (e.g. MailerLite or Kit) before launch.
+import { url } from '../../lib/url';
+---
+
+<section class="gate" data-gate hidden aria-labelledby="gate-title">
+  <div class="gate__card">
+    <p class="eyebrow">Free to read</p>
+    <h2 id="gate-title">Register to continue this unit</h2>
+    <p>
+      The whole course is free. Register once with your name and email to unlock every unit,
+      and we’ll let you know when new units are added.
+    </p>
+    <form class="gate__form" data-gate-form>
+      <label>
+        <span>First name</span>
+        <input name="name" autocomplete="given-name" required />
+      </label>
+      <label>
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="email" required />
+      </label>
+      <label class="gate__wide">
+        <span>Your role <small>(optional)</small></span>
+        <select name="role">
+          <option value="">Choose one…</option>
+          <option>Nurse</option>
+          <option>Healthcare assistant</option>
+          <option>Doctor</option>
+          <option>Chaplain or spiritual care practitioner</option>
+          <option>Allied health professional</option>
+          <option>Volunteer</option>
+          <option>Student</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label class="gate__consent gate__wide">
+        <input type="checkbox" name="consent" required />
+        <span>
+          I agree to receive occasional emails about the course and related services. You can
+          unsubscribe at any time. See the <a href={url('/privacy/')}>privacy notice</a>.
+        </span>
+      </label>
+      <button class="btn btn--primary gate__wide" type="submit">Unlock the course</button>
+      <p class="gate__note gate__wide">Preview: registration isn’t connected yet, so your details aren’t sent anywhere.</p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const KEY = 'sih-registered';
+  const read = () => {
+    try { return localStorage.getItem(KEY) === '1'; } catch { return false; }
+  };
+  document.querySelectorAll<HTMLElement>('[data-gate]').forEach((gate) => {
+    if (read()) return gate.remove();
+    gate.hidden = false;
+    gate.classList.add('is-active');
+    gate.querySelector<HTMLFormElement>('[data-gate-form]')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      try { localStorage.setItem(KEY, '1'); } catch {}
+      gate.classList.remove('is-active');
+      const next = gate.nextElementSibling as HTMLElement | null;
+      gate.remove();
+      next?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+<style>
+  /* Hide everything after an active gate. */
+  :global(.prose:has(.gate.is-active) .gate ~ *) { display: none !important; }
+
+  .gate { position: relative; margin: 2.5rem 0 1rem; }
+  .gate::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 7rem;
+    background: linear-gradient(to bottom, transparent, var(--cream));
+    pointer-events: none;
+  }
+  .gate__card {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .gate h2 { margin-top: 0; padding-top: 0; border: 0; font-size: var(--step-2); }
+  .gate__form { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  @media (min-width: 36rem) {
+    .gate__form { grid-template-columns: 1fr 1fr; }
+    .gate__wide { grid-column: 1 / -1; }
+  }
+  label { display: grid; gap: 0.35rem; font-size: 0.95rem; font-weight: 600; color: var(--forest); }
+  label small { font-weight: 400; color: var(--ink-soft); }
+  input:not([type='checkbox']), select {
+    min-height: 3rem;
+    padding: 0.6rem 0.85rem;
+    border: 1.5px solid color-mix(in srgb, var(--forest) 22%, transparent);
+    border-radius: 10px;
+    background: var(--cream);
+    font: inherit;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  input:focus, select:focus { border-color: var(--forest); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 45%, transparent); }
+  .gate__consent { grid-template-columns: auto 1fr; align-items: start; gap: 0.75rem; font-weight: 400; color: var(--ink-soft); }
+  .gate__consent input { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; accent-color: var(--clay); }
+  .gate__note { margin: 0; font-size: 0.85rem; color: var(--clay); }
+  .btn { justify-self: start; }
+</style>

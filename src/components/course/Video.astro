@@ -1,0 +1,86 @@
+---
+// Video slot for a unit. Until the videos are hosted (Vimeo or YouTube), this shows
+// a placeholder with the title and running time. Pass `embed` (an embed URL) to show
+// the real player.
+interface Props {
+  title: string;
+  duration?: string;
+  embed?: string;
+}
+const { title, duration, embed } = Astro.props;
+---
+
+<figure class="video">
+  {
+    embed ? (
+      <div class="video__frame">
+        <iframe
+          src={embed}
+          title={title}
+          loading="lazy"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+        />
+      </div>
+    ) : (
+      <div class="video__frame video__frame--placeholder">
+        <span class="video__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
+        </span>
+        <span class="video__soon">Video coming soon</span>
+      </div>
+    )
+  }
+  <figcaption>
+    <span class="video__title">{title}</span>
+    {duration && <span class="video__duration">{duration}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .video { margin: 2rem 0; }
+  .video__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--forest);
+  }
+  .video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video__frame--placeholder {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.9rem;
+    background:
+      radial-gradient(28rem 16rem at 50% 40%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 70%),
+      linear-gradient(180deg, #3e5646, var(--forest));
+    color: var(--cream);
+  }
+  .video__play {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    border: 1.5px solid color-mix(in srgb, var(--cream) 60%, transparent);
+  }
+  .video__play svg { width: 1.6rem; fill: var(--cream); margin-left: 0.2rem; }
+  .video__soon {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--cream) 75%, transparent);
+  }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.7rem;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .video__title { font-weight: 600; color: var(--forest); }
+  .video__duration { flex: none; font-variant-numeric: tabular-nums; }
+</style>

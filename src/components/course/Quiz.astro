@@ -1,0 +1,101 @@
+---
+// Fill-the-gaps quiz. Write the passage with each answer in square brackets, e.g.
+// text="Spirituality is the [sense] a person has..." and list the word bank in `words`.
+interface Props {
+  words: string[];
+  text: string;
+}
+const { words, text } = Astro.props;
+const parts = text.split(/\[([^\]]+)\]/);
+const options = [...words].sort((a, b) => a.localeCompare(b));
+---
+
+<section class="quiz" data-quiz aria-labelledby="quiz-title">
+  <h2 id="quiz-title">A quick quiz</h2>
+  <p class="quiz__lead">Choose a word from the list to fill each gap.</p>
+  <ul class="quiz__bank" role="list" aria-label="Word list">
+    {options.map((w) => <li>{w}</li>)}
+  </ul>
+  <p class="quiz__text">
+    {
+      parts.map((part, i) =>
+        i % 2 === 0 ? (
+          part
+        ) : (
+          <select data-answer={part} aria-label={`Gap ${(i + 1) / 2}`}>
+            <option value="">…</option>
+            {options.map((w) => (
+              <option value={w}>{w}</option>
+            ))}
+          </select>
+        ),
+      )
+    }
+  </p>
+  <div class="quiz__actions">
+    <button type="button" class="btn btn--primary" data-check>Check answers</button>
+    <button type="button" class="btn btn--ghost" data-reveal>Show answers</button>
+    <p class="quiz__result" data-result aria-live="polite"></p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
+    const selects = [...quiz.querySelectorAll<HTMLSelectElement>('select[data-answer]')];
+    const result = quiz.querySelector<HTMLElement>('[data-result]')!;
+    const mark = () => {
+      let right = 0;
+      for (const s of selects) {
+        const ok = s.value === s.dataset.answer;
+        right += Number(ok);
+        s.classList.toggle('is-right', ok);
+        s.classList.toggle('is-wrong', !ok && s.value !== '');
+      }
+      result.textContent =
+        right === selects.length ? `All ${right} correct. Well done!` : `${right} of ${selects.length} correct.`;
+    };
+    quiz.querySelector('[data-check]')?.addEventListener('click', mark);
+    quiz.querySelector('[data-reveal]')?.addEventListener('click', () => {
+      selects.forEach((s) => (s.value = s.dataset.answer ?? ''));
+      mark();
+    });
+    selects.forEach((s) => s.addEventListener('change', () => s.classList.remove('is-right', 'is-wrong')));
+  });
+</script>
+
+<style>
+  .quiz {
+    margin: 3rem 0;
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background: var(--linen);
+    border-radius: var(--radius-lg);
+  }
+  .quiz h2 { margin-top: 0; padding-top: 0; border: 0; }
+  .quiz__lead { color: var(--ink-soft); }
+  .quiz__bank { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0 0 1.5rem; padding: 0; }
+  .quiz__bank li {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--forest) 15%, transparent);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--forest);
+  }
+  .quiz__text { line-height: 2.4; }
+  select {
+    margin: 0 0.2rem;
+    padding: 0.15rem 0.4rem;
+    max-width: 100%;
+    border: 1.5px solid color-mix(in srgb, var(--forest) 30%, transparent);
+    border-radius: 6px;
+    background: var(--white);
+    font: inherit;
+    font-size: 0.95em;
+    color: var(--forest);
+  }
+  select.is-right { border-color: #3d7a4f; background: #e6f1e8; }
+  select.is-wrong { border-color: var(--clay); background: #f8e7e0; }
+  .quiz__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+  .quiz__result { margin: 0; font-weight: 600; color: var(--forest); }
+</style>

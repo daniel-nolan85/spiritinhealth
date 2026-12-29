@@ -1,10 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import { site } from '../data/site';
 ---
 
 <BaseLayout title="Contact">
-  <PageIntro eyebrow="Contact" title="Get in touch" lead="[Contact details and an enquiry form for training, speaking and books will go here.]">
-    <p class="placeholder-note">Coming soon: content from the slides</p>
+  <PageIntro
+    eyebrow="Contact"
+    title="Get in touch"
+    lead="For supervision, training for your team, speaking invitations or questions about the course."
+  >
+    <p class="contact-email">Email: {site.email}</p>
+    <p class="placeholder-note">Draft: contact form and booking link to be added</p>
   </PageIntro>
 </BaseLayout>
+
+<style>
+  .contact-email { font-size: var(--step-1); color: var(--forest); }
+</style>

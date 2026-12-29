@@ -1,0 +1,67 @@
+---
+// A click-to-open topic, used where the original slides asked learners to click an
+// image to explore a theme. Built on <details>, so it works without JavaScript.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  icon?: ImageMetadata;
+  open?: boolean;
+}
+const { title, icon, open = false } = Astro.props;
+---
+
+<details class="topic" open={open}>
+  <summary>
+    {icon && <Image src={icon} alt="" width={112} height={112} class="topic__icon" />}
+    <span class="topic__title">{title}</span>
+    <span class="topic__chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="topic__body">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .topic {
+    margin: 0.75rem 0;
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--forest) 12%, transparent);
+    border-radius: var(--radius);
+    transition: box-shadow 0.3s var(--ease);
+  }
+  .topic[open] { box-shadow: var(--shadow); }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.1rem;
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--radius);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover .topic__title { color: var(--clay); }
+  .topic__icon { width: 3.25rem; height: 3.25rem; flex: none; border-radius: 50%; object-fit: cover; }
+  .topic__title {
+    flex: 1;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--forest);
+    transition: color 0.2s var(--ease);
+  }
+  .topic__chevron {
+    flex: none;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-right: 0.35rem;
+    border-right: 1.75px solid var(--sage);
+    border-bottom: 1.75px solid var(--sage);
+    transform: rotate(45deg) translateY(-25%);
+    transition: transform 0.3s var(--ease);
+  }
+  .topic[open] .topic__chevron { transform: rotate(225deg) translateY(-25%); }
+  .topic__body { padding: 0.25rem 1.5rem 1.25rem; }
+  .topic__body :global(> :last-child) { margin-bottom: 0; }
+</style>

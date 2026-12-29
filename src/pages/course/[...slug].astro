@@ -1,0 +1,175 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { course } from '../../data/course';
+import { url } from '../../lib/url';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+  const units = (await getCollection('units')).sort(
+    (a, b) => a.data.module - b.data.module || a.data.unit - b.data.unit,
+  );
+  return units.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: units[i - 1], next: units[i + 1], siblings: units.filter((u) => u.data.module === entry.data.module) },
+  }));
+}
+
+const { entry, prev, next, siblings } = Astro.props;
+const { Content, headings } = await render(entry);
+const { title, module, unit, intro, objectives, videos } = entry.data;
+const mod = course.modules.find((m) => m.number === module)!;
+const minutes = Math.max(5, Math.round((entry.body ?? '').split(/\s+/).length / 200 / 5) * 5);
+const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'quiz-title');
+const unitUrl = (e: typeof entry) => url(`/course/${e.id}/`);
+---
+
+<BaseLayout title={`${title} · Module ${module}, Unit ${unit}`} description={entry.data.summary}>
+  <header class="unit-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={url('/course/')}>Free course</a>
+        <span aria-hidden="true">/</span>
+        <span>Module {module}: {mod.title}</span>
+      </nav>
+      <p class="eyebrow">Module {module} · Unit {unit}</p>
+      <h1>{title}</h1>
+      <p class="unit-meta">
+        <span>About {minutes} minutes</span>
+        {videos > 0 && <span>{videos} {videos === 1 ? 'video' : 'videos'}</span>}
+        <span>Written and presented by Revd Dr Steve Nolan</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="container unit-grid">
+    <aside class="unit-side">
+      <nav class="toc" aria-label="In this unit">
+        <p class="toc__label">In this unit</p>
+        <ol>
+          <li><a href="#introduction">Introduction</a></li>
+          {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ol>
+      </nav>
+      <nav class="toc toc--units" aria-label={`Module ${module} units`}>
+        <p class="toc__label">Module {module}</p>
+        <ol>
+          {siblings.map((s) => (
+            <li>
+              <a href={unitUrl(s)} aria-current={s.id === entry.id ? 'page' : undefined}>
+                <span class="toc__num">{s.data.unit}</span>
+                {s.data.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="prose">
+      <h2 id="introduction" class="visually-hidden">Introduction</h2>
+      {intro.map((p) => <p class="unit-intro">{p}</p>)}
+      <div class="objectives">
+        <p class="objectives__label">By the end of this unit you will be able to</p>
+        <ul>{objectives.map((o) => <li>{o}</li>)}</ul>
+      </div>
+      <Content />
+    </article>
+  </div>
+
+  <nav class="container pager" aria-label="Units">
+    {prev ? (
+      <a href={unitUrl(prev)} class="pager__link">
+        <span class="pager__dir">← Previous</span>
+        <span class="pager__title">Module {prev.data.module}, Unit {prev.data.unit}: {prev.data.title}</span>
+      </a>
+    ) : <span />}
+    {next ? (
+      <a href={unitUrl(next)} class="pager__link pager__link--next">
+        <span class="pager__dir">Next →</span>
+        <span class="pager__title">Module {next.data.module}, Unit {next.data.unit}: {next.data.title}</span>
+      </a>
+    ) : (
+      <a href={url('/course/')} class="pager__link pager__link--next">
+        <span class="pager__dir">Finished →</span>
+        <span class="pager__title">Back to the course overview</span>
+      </a>
+    )}
+  </nav>
+
+  <section class="unit-cta">
+    <div class="container unit-cta__inner">
+      <div>
+        <h2>Want to take this further?</h2>
+        <p>Steve offers reflective supervision for chaplains, nurses and healthcare staff who want to deepen their practice of spiritual care.</p>
+      </div>
+      <a href={url('/supervision/')} class="btn btn--light">About supervision</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .unit-hero {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem);
+    background:
+      radial-gradient(50rem 26rem at 90% -20%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 60%),
+      var(--linen);
+  }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--ink-soft); }
+  .crumbs a { color: var(--ink-soft); }
+  .unit-hero h1 { font-size: var(--step-4); max-width: 20ch; }
+  .unit-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin: 1.25rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
+  .unit-meta span + span::before { content: '·'; margin-right: 1.5rem; margin-left: -0.75rem; color: var(--gold); }
+
+  .unit-grid { display: grid; gap: 2rem; padding-block: clamp(2.5rem, 5vw, 4rem); }
+  @media (min-width: 62rem) {
+    .unit-grid { grid-template-columns: 15rem minmax(0, 1fr); gap: 4rem; }
+    .unit-side { position: sticky; top: 6.5rem; align-self: start; max-height: calc(100vh - 8rem); overflow-y: auto; }
+  }
+  @media (max-width: 61.99rem) {
+    .toc:not(.toc--units) { display: none; }
+    .unit-side { order: 2; }
+  }
+  .toc + .toc { margin-top: 2rem; }
+  .toc__label { margin-bottom: 0.75rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); }
+  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid color-mix(in srgb, var(--forest) 14%, transparent); }
+  .toc a { display: block; padding: 0.35rem 0 0.35rem 1rem; font-size: 0.92rem; line-height: 1.4; color: var(--ink-soft); text-decoration: none; }
+  .toc a:hover { color: var(--clay); }
+  .toc a[aria-current='page'] { color: var(--forest); font-weight: 600; box-shadow: inset 2px 0 0 var(--clay); }
+  .toc--units a { display: flex; gap: 0.6rem; }
+  .toc__num { flex: none; font-variant-numeric: tabular-nums; color: var(--gold); font-weight: 600; }
+
+  .unit-intro:first-of-type { font-size: var(--step-1); line-height: 1.6; color: var(--forest); }
+  .objectives {
+    margin: 2rem 0 0;
+    padding: 1.5rem 1.75rem;
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--forest) 10%, transparent);
+    border-radius: var(--radius);
+  }
+  .objectives__label { margin-bottom: 0.75rem; font-weight: 600; color: var(--forest); }
+  .objectives ul { margin: 0; }
+  .objectives li:last-child { margin-bottom: 0; }
+
+  .pager { display: grid; gap: 1rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 48rem) { .pager { grid-template-columns: 1fr 1fr; } }
+  .pager__link {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--forest) 12%, transparent);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .pager__link:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .pager__link--next { text-align: right; }
+  .pager__dir { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--clay); }
+  .pager__title { font-family: var(--font-display); font-size: 1.15rem; color: var(--forest); }
+
+  .unit-cta { background: var(--forest); color: color-mix(in srgb, var(--cream) 85%, transparent); padding-block: clamp(2.5rem, 5vw, 3.5rem); }
+  .unit-cta__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .unit-cta h2 { color: var(--cream); font-size: var(--step-2); margin-bottom: 0.4rem; }
+  .unit-cta p { margin: 0; max-width: 46ch; }
+</style>

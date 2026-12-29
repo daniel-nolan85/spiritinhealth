@@ -1,14 +1,16 @@
 ---
 import Logo from './Logo.astro';
 import { nav, cta } from '../data/site';
+import { url } from '../lib/url';
 
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const isCurrent = (href: string) =>
+  href === '/' ? path === url('/') : path.startsWith(url(href));
 ---
 
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a href="/" class="site-header__brand" aria-label="Spirit in Health, home">
+    <a href={url('/')} class="site-header__brand" aria-label="Spirit in Health, home">
       <Logo />
     </a>
 
@@ -27,13 +29,13 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       <ul class="site-nav__list">
         {nav.map((item) => (
           <li>
-            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
               {item.label}
             </a>
           </li>
         ))}
       </ul>
-      <a href={cta.href} class="btn btn--primary site-nav__cta">{cta.label}</a>
+      <a href={url(cta.href)} class="btn btn--primary site-nav__cta">{cta.label}</a>
     </nav>
   </div>
 </header>

@@ -30,3 +30,12 @@ npm run build    # outputs the static site to dist/
 Anything in `[square brackets]` and anything marked "Coming soon" is waiting
 on content from the slides.
 
+
+## The course
+
+Course units are MDX files in `src/content/course/module-N/unit-N.mdx`. Each starts with frontmatter (title, summary, intro, objectives, video count). The body uses the components in `src/components/course/`: `Video`, `Gate`, `Topic`, `Voices`, `Reflect`, `PullQuote`, `Reference`, `Book`, `Summary`, `Quiz` and `Crisp`. To add a unit, copy an existing file and change the numbers. Module titles are in `src/data/course.ts`.
+
+- Put `<Gate />` after the first section. Everything below it stays hidden until the visitor registers. For now registration is stored only in the browser and isn't sent anywhere.
+- Inside MDX, use relative links (e.g. `../unit-2/`) so the site also works under a sub-path.
+- Set `PUBLIC_NOINDEX=1` when building a preview to stop search engines indexing it.
+- `docs/CONTENT-NOTES.md` lists the edits made to Steve's text, for him to review.

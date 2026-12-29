@@ -1,0 +1,25 @@
+---
+// A citation or further-reading reference. Pass `href` to link to the source.
+interface Props {
+  href?: string;
+}
+const { href } = Astro.props;
+---
+
+<p class="reference">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.7 4 5.3v12.5c3-.6 6-.3 8 1.2 2-1.5 5-1.8 8-1.2V5.3c-3-.6-6-.3-8 1.2Z" /><path d="M12 6.5V19" /></svg>
+  <span><slot />{href && <> <a href={href} rel="noopener" target="_blank">View source<span class="visually-hidden"> (opens in a new tab)</span></a></>}</span>
+</p>
+
+<style>
+  .reference {
+    display: flex;
+    gap: 0.6rem;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  svg { flex: none; width: 1.1rem; margin-top: 0.15rem; fill: none; stroke: var(--sage); stroke-width: 1.6; stroke-linejoin: round; }
+  a { white-space: nowrap; }
+</style>

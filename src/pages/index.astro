@@ -1,29 +1,32 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
+import { url } from '../lib/url';
+import practiceCover from '../assets/books/spiritual-care-in-practice-cover.jpg';
 
-// Draft copy throughout. Anything in [brackets] is waiting on the slides.
+// Anything in [brackets] is a placeholder waiting on content from Steve.
 const pathways = [
   {
-    title: 'Training & workshops',
-    body: 'Practical, compassionate training in spiritual care for clinicians, volunteers, chaplains and faith communities.',
-    href: '/training/',
-    link: 'Explore training',
+    title: 'Free online course',
+    body: 'Six short units on spiritual care for nurses, healthcare assistants and anyone working in health and social care.',
+    href: '/course/',
+    link: 'Start the course',
+    icon: 'leaf',
+  },
+  {
+    title: 'Supervision',
+    body: 'Reflective supervision for chaplains, nurses and healthcare staff who want to deepen their practice of spiritual care.',
+    href: '/supervision/',
+    link: 'About supervision',
     icon: 'circle',
   },
   {
     title: 'Books & writing',
-    body: 'Reflections drawn from years at the bedside, written for carers, families and anyone accompanying someone they love.',
+    body: 'Case studies and writing on healthcare chaplaincy, showing how spiritual care works at the bedside.',
     href: '/books/',
     link: 'Browse the books',
     icon: 'book',
-  },
-  {
-    title: 'Resources & reflections',
-    body: 'Articles, prayers and tools to support the spiritual side of care, free to read and share.',
-    href: '/resources/',
-    link: 'Read and reflect',
-    icon: 'leaf',
   },
 ];
 ---
@@ -33,12 +36,12 @@ const pathways = [
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow">Spiritual care · Training · Writing</p>
+        <p class="eyebrow">Spiritual care · Supervision · Writing</p>
         <h1>Companioning people through life’s <em>most sacred</em> moments</h1>
         <p class="lead">{site.description}</p>
         <div class="hero__actions">
-          <a href="/training/" class="btn btn--primary">Explore training</a>
-          <a href="/books/" class="btn btn--ghost">Browse the books</a>
+          <a href={url('/course/')} class="btn btn--primary">Start the free course</a>
+          <a href={url('/supervision/')} class="btn btn--ghost">Supervision</a>
         </div>
       </div>
 
@@ -59,8 +62,8 @@ const pathways = [
           </svg>
         </div>
         <div class="hero__badge">
-          <span class="hero__badge-num">[25+]</span>
-          <span>years of hospice chaplaincy</span>
+          <span class="hero__badge-num">6</span>
+          <span>free units on spiritual care</span>
         </div>
       </div>
     </div>
@@ -89,7 +92,7 @@ const pathways = [
             </span>
             <h3>{p.title}</h3>
             <p>{p.body}</p>
-            <a href={p.href} class="card__link">{p.link}<span aria-hidden="true"> →</span></a>
+            <a href={url(p.href)} class="card__link">{p.link}<span aria-hidden="true"> →</span></a>
           </li>
         ))}
       </ul>
@@ -108,13 +111,15 @@ const pathways = [
         <p class="eyebrow">About</p>
         <h2>Meet {site.author}</h2>
         <p class="lead">
-          [A warm, personal introduction: years of service as a hospice chaplain, the people and
-          moments that shaped the work, and why spiritual care matters to everyone, whatever they believe.]
+          Steve is a hospice chaplain who has spent his career helping patients, families and
+          staff find meaning, comfort and connection at the end of life.
         </p>
         <p>
-          [A second paragraph on what he offers now: training, writing and speaking, and who it is for.]
+          He has co-edited books of chaplaincy case studies with George Fitchett, and now shares
+          what he has learned through a free online course, writing and supervision.
+          [A sentence or two more in Steve’s own words.]
         </p>
-        <a href="/about/" class="btn btn--ghost">Read the full story</a>
+        <a href={url('/about/')} class="btn btn--ghost">Read more about Steve</a>
       </div>
     </div>
   </section>
@@ -122,22 +127,19 @@ const pathways = [
   <!-- ============ Featured book ============ -->
   <section class="section featured">
     <div class="container featured__grid">
-      <div class="book" aria-hidden="true">
-        <div class="book__cover">
-          <span class="book__title">[Book Title]</span>
-          <span class="book__rule"></span>
-          <span class="book__author">{site.author}</span>
-        </div>
+      <div class="book">
+        <Image src={practiceCover} alt="Cover of Spiritual Care in Practice" width={360} class="book__img" />
       </div>
       <div class="featured__copy">
         <p class="eyebrow eyebrow--light">Featured book</p>
-        <h2>[Book title]</h2>
+        <h2>Spiritual Care in Practice</h2>
         <p class="lead">
-          [A short description of the book: who it is for, what it offers, and a line that captures
-          its heart.]
+          Nine case studies in healthcare chaplaincy, edited by George Fitchett and Steve Nolan,
+          that take readers to the bedside and reveal the essential role of the chaplain within the
+          healthcare team.
         </p>
         <div class="hero__actions">
-          <a href="/books/" class="btn btn--light">Find out more</a>
+          <a href={url('/books/')} class="btn btn--light">Find out more</a>
         </div>
       </div>
     </div>
@@ -148,9 +150,9 @@ const pathways = [
     <div class="container">
       <figure>
         <blockquote>
-          <p>“[A short testimonial from a training participant or reader, or a favourite line from one of the books.]”</p>
+          <p>“At its most basic, spiritual care means treating people with kindness, dignity and compassion.”</p>
         </blockquote>
-        <figcaption>[Name], [Role]</figcaption>
+        <figcaption>From Unit 1 of the free course</figcaption>
       </figure>
     </div>
   </section>
@@ -158,9 +160,9 @@ const pathways = [
   <!-- ============ Closing CTA ============ -->
   <section class="section closing">
     <div class="container closing__inner">
-      <h2>Bring spiritual care training to your team</h2>
-      <p class="lead">Workshops and talks for hospices, hospitals, care homes and faith communities, in person or online.</p>
-      <a href="/contact/" class="btn btn--primary">Get in touch</a>
+      <h2>Begin with the free course</h2>
+      <p class="lead">Six short units, written and presented by Steve, that demystify spiritual care for everyone who works in healthcare.</p>
+      <a href={url('/course/')} class="btn btn--primary">Start Unit 1</a>
     </div>
   </section>
 </BaseLayout>
@@ -312,27 +314,15 @@ const pathways = [
     .featured__grid { grid-template-columns: 0.8fr 1.2fr; }
   }
   .book { perspective: 1200px; width: min(68%, 17rem); margin-inline: auto; }
-  .book__cover {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 1.25rem;
-    aspect-ratio: 2 / 3;
-    padding: 2rem 1.5rem;
-    text-align: center;
-    background: linear-gradient(135deg, var(--cream), var(--linen));
-    border-radius: 4px 12px 12px 4px;
-    box-shadow:
-      inset 6px 0 10px -6px rgb(0 0 0 / 0.25),
-      24px 28px 48px -20px rgb(0 0 0 / 0.55);
-    transform: rotateY(-14deg) rotateX(2deg);
+  .book__img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px 10px 10px 4px;
+    box-shadow: 24px 28px 48px -20px rgb(0 0 0 / 0.55);
+    transform: rotateY(-12deg) rotateX(2deg);
     transition: transform 0.6s var(--ease);
   }
-  .book:hover .book__cover { transform: rotateY(-4deg); }
-  .book__title { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.1; color: var(--forest); }
-  .book__rule { width: 2.5rem; height: 1px; background: var(--gold); }
-  .book__author { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
+  .book:hover .book__img { transform: rotateY(-3deg); }
 
   /* ---------- Quote ---------- */
   .quote { background: var(--linen); text-align: center; }
