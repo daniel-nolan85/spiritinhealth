@@ -9,6 +9,14 @@ export const site = {
   email: '[email@example.com]',
 };
 
+// Form services. Both stay in preview mode (nothing is sent) until these are filled in.
+export const forms = {
+  /** MailerLite embedded-form action URL, e.g. https://assets.mailerlite.com/jsonp/123456/forms/789/subscribe */
+  mailerlite: '',
+  /** Web3Forms access key for the contact form (emails each message to Steve). */
+  contactKey: '',
+};
+
 export const nav = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },

@@ -16,12 +16,51 @@ The course text comes from your slides and keeps your wording. This list covers 
 - **Omitted.** Slide screenshots that showed a personal desktop, browser or account details, and links that only worked inside the hospice.
 
 ## Things we need from you
-1. **Permissions.** For each video and image, please confirm it can be used on a public website: people filmed, colleagues quoted (for example Simon Harrison and Kay de Vries) and book covers.
-2. **Videos.** All 19 clips from your slides are now on the site, compressed for the web. Tell us if any should be removed.
-3. **About.** A short biography in your own words, with qualifications. (Portrait received, thank you, and now on the site.)
-4. **Supervision.** Formats, prices, length of sessions, and whether you work online, in person or both.
-5. **Books.** Which books to list and where people should buy them.
-6. **Contact.** The email address to show, and a privacy contact.
+
+**Permissions**
+- Confirmation that everyone in the videos, colleagues quoted (for example Simon Harrison and Kay de Vries), and the book covers can appear on a public website.
+
+**About**
+- A short biography in your own words, including qualifications, memberships and roles. (Portrait received and now on the site.)
+
+**Free course**
+- Is the two-module course everything, or are more modules or courses to come?
+- Optional: a short (1–2 minute) welcome video introducing the course. It would go at the top of the course page.
+- Do you still want people to register before the main content of each unit?
+
+**Reflections**
+- The first one or two notes. For each one:
+  - a question from practice, e.g. "What does it mean to be present with another person?"
+  - an encounter: a short, anonymised story from practice
+  - an idea from theory or research, with a quotation if you have one
+  - what it means for practice
+  - two or three questions for the reader to reflect on
+  - further reading
+- Category for each note: Practice, Theory or Professional development.
+- Any other questions you'd like to write about in future.
+- Rough length is up to you: 600–1,200 words reads well online.
+
+**Supervision**
+- Does your supervision business already have a website or booking system? If so, the link. If not:
+  - who it's for, and your approach (a paragraph in your own words)
+  - your supervision training and accreditation (e.g. APSCC, UKBHC, BACP)
+  - formats: one-to-one, group, team
+  - session length and how often
+  - prices, and whether the first conversation is free
+  - online, in person (where?), or both
+  - how people should book: a booking link, email or phone
+
+**Books**
+- Which books to list (currently the three Fitchett & Nolan collections), plus any others, including your own sole-authored books.
+- For each book, where to buy it: the publisher's page, Amazon, or both.
+- A sentence or two on each, if you'd like to change the descriptions.
+
+**Contact and sign-ups**
+- The email address that contact-form messages should go to.
+- Whether you'd like to set up a free MailerLite account for course sign-ups (Daniel can help).
+
+**Domain**
+- Confirm SpiritinHealth.net, and where you bought it.
 
 Anything in [square brackets] on the site is a placeholder.
 

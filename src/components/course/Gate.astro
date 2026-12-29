@@ -5,6 +5,8 @@
 // PREVIEW ONLY: details are not sent anywhere yet. Connect the form to a mailing
 // service (e.g. MailerLite or Kit) before launch.
 import { url } from '../../lib/url';
+import { forms } from '../../data/site';
+const live = !!forms.mailerlite;
 ---
 
 <section class="gate" id="register" data-gate hidden aria-labelledby="gate-title">
@@ -15,18 +17,18 @@ import { url } from '../../lib/url';
       The whole course is free. Register once with your name and email to unlock every unit,
       and we’ll let you know when new units are added.
     </p>
-    <form class="gate__form" data-gate-form>
+    <form class="gate__form" data-gate-form data-action={forms.mailerlite || undefined}>
       <label>
         <span>First name</span>
-        <input name="name" autocomplete="given-name" required />
+        <input name="fields[name]" autocomplete="given-name" required />
       </label>
       <label>
         <span>Email</span>
-        <input name="email" type="email" autocomplete="email" required />
+        <input name="fields[email]" type="email" autocomplete="email" required />
       </label>
       <label class="gate__wide">
         <span>Your role <small>(optional)</small></span>
-        <select name="role">
+        <select name="fields[role]">
           <option value="">Choose one…</option>
           <option>Healthcare chaplain</option>
           <option>Spiritual care professional</option>
@@ -47,7 +49,7 @@ import { url } from '../../lib/url';
         </span>
       </label>
       <button class="btn btn--primary gate__wide" type="submit">Unlock the course</button>
-      <p class="gate__note gate__wide">Preview: registration isn’t connected yet, so your details aren’t sent anywhere.</p>
+      {!live && <p class="gate__note gate__wide">Preview: registration isn’t connected yet, so your details aren’t sent anywhere.</p>}
     </form>
   </div>
 </section>
@@ -61,8 +63,19 @@ import { url } from '../../lib/url';
     if (read()) return gate.remove();
     gate.hidden = false;
     gate.classList.add('is-active');
-    gate.querySelector<HTMLFormElement>('[data-gate-form]')?.addEventListener('submit', (e) => {
+    const form = gate.querySelector<HTMLFormElement>('[data-gate-form]');
+    form?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const action = form.dataset.action;
+      if (action) {
+        // MailerLite doesn't allow reading the reply cross-origin, so send and move on.
+        const data = new FormData(form);
+        data.delete('consent');
+        data.append('ml-submit', '1');
+        data.append('anticsrf', 'true');
+        form.querySelector('button')?.setAttribute('disabled', '');
+        try { await fetch(action, { method: 'POST', body: data, mode: 'no-cors' }); } catch {}
+      }
       try { localStorage.setItem(KEY, '1'); } catch {}
       gate.classList.remove('is-active');
       const next = gate.nextElementSibling as HTMLElement | null;
